@@ -4,9 +4,9 @@
 ### Request:
 54.202.247.3/api/get_trust **POST**
 
-Run on login
 This request returns a number from 0 to 1 which describes how much the server trusts that the user is who they say they are. 
-Submit a post request with a JSON formatted string containing the user’s id, the current session of the user, and your server API key. 
+
+To use it submit a post request with a JSON formatted string containing the user’s id, the current session of the user, and your server API key. 
 ### JSON data:
 ```JSON
 {"uid":<userID>, "sid":<sessionID>, "ak":<API key>}
@@ -44,8 +44,6 @@ Successfully found trust level.  The trust level is in the body of the response 
 Your server API is invalid make sure you passed the server API key and not the client one.  
 **400 Bad Request:**
 You probably are missing an argument or misnamed one.  Make sure you have the arguments uid, sid, and ak.  
-**404 Not Found:**
-If “Invalid User” is in the request body the user ID is invalid.  If “Invalid Session” is in the body the session ID is invalid.  
 **501 Not Implemented:**
 No tracking and analysis plugins are installed in the API server.  Note for API server admins:  This may mean that there are no modules in the modules folder or that none of them have been enabled with the config.py file.  
 
@@ -54,7 +52,8 @@ No tracking and analysis plugins are installed in the API server.  Note for API 
 54.202.247.3/api/reg_usr **POST**
 
 Registers a new user.  And saves data that has been collected about them.  
-Using a post request submit a JSON formatted string containing the user’s id, the current session of the user, and of course your server API key. 
+
+To invoke, send a post request with a JSON formatted string containing the user’s id, the current session of the user, and of course your server API key. 
 ### JSON data:
 ```JSON
 {"sid":<sessionID>, "uid":<userID>, "ak":<API Key>}
@@ -67,7 +66,7 @@ Your server API is invalid make sure you passed the server API key and not the c
 **400 Bad Request:**
 You probably are missing an argument or misnamed one.  Make sure you have the arguments uid, sid, and ak.  
 **404 Not Found:**
-If “Invalid User” is in the request body the user ID is invalid.  If “Invalid Session” is in the body the session ID is invalid.  
+If “Invalid Session” is in the body the session ID is invalid.  
 
 ## Send User Device Confirmation Code:
 ### Request:
@@ -87,7 +86,7 @@ Your server API is invalid make sure you passed the server API key and not the c
 **400 Bad Request:**
 You probably are missing an argument or misnamed one.  Make sure you have the arguments uid, sid, email, and ak.  
 **404 Not Found:**
-If “Invalid User” is in the request body the user ID is invalid.  If “Invalid Session” is in the body the session ID is invalid.  
+If “Invalid Session” is in the body the session ID is invalid.  
 
 
 # Client Side Scripts:
