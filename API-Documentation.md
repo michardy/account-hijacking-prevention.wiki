@@ -56,7 +56,7 @@ No tracking and analysis plugins are installed in the API server.  Note for API 
 Registers a new user.  And saves data that has been collected about them.  
 Using a post request submit a JSON formatted string containing the user’s id, the current session of the user, and of course your server API key. 
 ### JSON data:
-``JSON
+```JSON
 {"sid":<sessionID>, "uid":<userID>, "ak":<API Key>}
 ```
 ### Error Codes:
