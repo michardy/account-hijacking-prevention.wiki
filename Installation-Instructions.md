@@ -19,9 +19,11 @@ pip install -r requirements.txt
 
 ## Nginx
 1. Copy static/ from the project to /var/www
-2. Modify /etc/nginx/nginx.conf to serve the static files from /static and proxy to a tornado server for other pages.   
+2. Modify /etc/nginx/nginx.conf to serve the static files from /static and proxy to a Tornado server for other pages.   
 An example nginx.conf is supplied below for those who do not need to customize the installation.  
 ```
+# Modified Nginx config file for Tornado applications
+#based on http://www.tornadoweb.org/en/stable/guide/running.html
 user www-data;
 worker_processes auto;
 pid /run/nginx.pid;
