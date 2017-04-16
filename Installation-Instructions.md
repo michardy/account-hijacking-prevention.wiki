@@ -23,7 +23,7 @@ pip install -r requirements.txt
 An example nginx.conf is supplied below for those who do not need to customize the installation.  
 ```
 # Modified Nginx config file for Tornado applications
-#based on http://www.tornadoweb.org/en/stable/guide/running.html
+# Based on: http://www.tornadoweb.org/en/stable/guide/running.html
 user www-data;
 worker_processes auto;
 pid /run/nginx.pid;
