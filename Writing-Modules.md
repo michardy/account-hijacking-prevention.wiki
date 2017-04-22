@@ -69,7 +69,7 @@ Hashers follow this format:
 ``` Python
 @gen.coroutine
 def hasher(data, headers, salt):
-	//Do stuff
+	#Do stuff
 	return('Output as string or bytes')
 ```
 The first declares the function a Tornado coroutine and the second sets up a function that will be passed data, HTTP headers in a dictionary, and a salt.  
