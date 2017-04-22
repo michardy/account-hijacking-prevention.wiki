@@ -1,0 +1,31 @@
+# Understanding how Modules are Loaded
+When the server loads it imports [`hijackingprevention/rec.py`](https://github.com/michardy/account-hijacking-prevention/blob/master/hijackingprevention/rec.py) to set up a class that receives API requests and another that stores client-side scripts.  
+It then imports [`config.py`](https://github.com/michardy/account-hijacking-prevention/blob/master/hijackingprevention/rec.py) which is responsible for importing all the modules in use.  
+Each module when imported calls methods registering its functions with the API receiver class and the client side storage class.  
+
+# Writing Modules
+## Boiler Plate
+At the start of the module you will need to import these modules:
+``` Python
+import hijackingprevention.rec as rec #API receiver and client side data
+from tornado import gen #used for Tornado coroutines
+```
+## Writing the Collection Function(s)
+The collection function is some JavaScript that is served to the client and run when they view the web page.  
+Before writing this you should determine how your function is best run.  
+Should it be called asynchronously and call the send function when it is done or should it be called synchronously and have data submission handled for it.  
+### Synchronous Collection
+1. In the case of synchronous collection we write a function that returns an array with the name of our module's data type and the data we want to collect:
+``` Python
+fxn = '''
+function fingerprint(){
+	var sr = window.screen.height.toString() + window.screen.width.toString() + window.screen.availHeight.toString() + window.screen.availWidth.toString() + navigator.hardwareConcurrency.toString();
+	return(['fingerprint', sr]); //[Datatype, data]
+}
+'''
+```
+2. And register it making sure to pass `False` as the last argument to signify that our function is not asynchronous:
+``` Python
+rec.mods.add('fingerprint', fxn, False)
+```
+### Asynchronous Collection
