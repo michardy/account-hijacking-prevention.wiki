@@ -3,6 +3,12 @@ When the server loads it imports [`hijackingprevention/rec.py`](https://github.c
 It then imports [`config.py`](https://github.com/michardy/account-hijacking-prevention/blob/master/hijackingprevention/rec.py) which is responsible for importing all the modules in use.  
 Each module when imported calls methods registering its functions with the API receiver class and the client side storage class.  
 
+# How Modules Work
+Modules contain a Four important parts: A section of JavaScript that is delivered to the client for the purposes of collecting data.  
+A function, called a hasher, that hashes the session data, before the user it came from is know, with a site-wide salt.  
+A function, called a translator, that hashes user data with a unique salt.  
+And a Comparer that compares session data to user data.  
+
 # Writing Modules
 ## Boiler Plate
 At the start of the module you will need to import these modules:
@@ -57,3 +63,16 @@ The add method takes three arguments:
 - A string containing the name of the datatype
 - A string containing the function
 - A Boolean saying if the function is asynchronous
+## Data Hashing Functions
+### Hasher
+Hashers follow this format:
+``` Python
+@gen.coroutine
+def hasher(data, headers, salt):
+	//Do stuff
+	return('Output as string or bytes')
+```
+The first declares the function a Tornado coroutine and the second sets up a function that will be passed data, HTTP headers in a dictionary, and a salt.  
+
+### Translator
+## Comparer
