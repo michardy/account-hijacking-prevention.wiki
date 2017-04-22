@@ -28,4 +28,32 @@ function fingerprint(){
 ``` Python
 rec.mods.add('fingerprint', fxn, False)
 ```
+The add method takes three arguments:
+- A string containing the name of the datatype
+- A string containing the function
+- A Boolean saying if the function is asynchronous
 ### Asynchronous Collection
+1. In the case of synchronous collection we write a function that calls the send function with our data:
+``` Python
+fxn = '''
+function fingerprint(){
+	//Pretend this takes a long time
+	//For a good example of a task that needs to be async see modules/keystroke_dynamics
+	var sr = window.screen.height.toString() + window.screen.width.toString() + window.screen.availHeight.toString() + window.screen.availWidth.toString() + navigator.hardwareConcurrency.toString();
+	send('fingerprint', sr, hijackingPreventionCK, hijackingPreventionSID);
+}
+'''
+```
+The `send` function takes four arguments:
+- The name of the datatype you are submitting
+- The data
+- The Client Key
+- The Client SID
+2. And register it making sure to pass `True` as the last argument to signify that our function is asynchronous:
+``` Python
+rec.mods.add('fingerprint', fxn, False)
+```
+The add method takes three arguments:
+- A string containing the name of the datatype
+- A string containing the function
+- A Boolean saying if the function is asynchronous
