@@ -28,12 +28,11 @@ if res.code == '200'
     # success
     trust = res.body.to_f
 elsif res.code == '401'
+    # bad request
+elsif res.code == '401'
     # bad API key
-elsif res.code == '404'
-    if res.body == 'Invalid User'
-        # user does not exist
-    elsif res.body == 'Invalid Session'
-        # session does not exist
+elsif res.code == '501'
+    # server not set up
 end
 ```
 
