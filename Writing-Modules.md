@@ -46,13 +46,13 @@ function fingerprint(){
 	//Pretend this takes a long time
 	//For a good example of a task that needs to be async see modules/keystroke_dynamics
 	var sr = window.screen.height.toString() + window.screen.width.toString() + window.screen.availHeight.toString() + window.screen.availWidth.toString() + navigator.hardwareConcurrency.toString();
-	send('fingerprint', sr, hijackingPreventionCK, hijackingPreventionSID);
+	hijackingPreventionSend('fingerprint', sr, hijackingPreventionCK, hijackingPreventionSID);
 }
 '''
 ```
 > Note: In some cases, especially with asynchronous functions, it can be useful to write sub-functions that are called by the main one.  
 
-The `send` function takes four arguments:
+The `hijackingPreventionSend` function takes four arguments:
 - The name of the datatype you are submitting
 - The data
 - The Client Key
