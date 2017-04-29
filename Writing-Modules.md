@@ -24,14 +24,14 @@ The collection function is some JavaScript that is served to the client and run 
 fxn = '''
 function fingerprint(){
 	var sr = window.screen.height.toString() + window.screen.width.toString() + window.screen.availHeight.toString() + window.screen.availWidth.toString() + navigator.hardwareConcurrency.toString();
-	return(['fingerprint', sr]); //[Datatype, data]
+	return(['michardy:fingerprint', sr]); //[Datatype, data]
 }
 '''
 ```
 > Note: In some cases, especially with asynchronous functions, it can be useful to write sub-functions that are called by the main one.  
 2. And register it making sure to pass `False` as the last argument to signify that our function is not asynchronous:
 ``` Python
-rec.mods.add('fingerprint', fxn, False)
+rec.mods.add('michardy:fingerprint', fxn, False)
 ```
 The add method takes three arguments:
 - A string containing the name of the datatype
@@ -46,7 +46,7 @@ function fingerprint(){
 	//Pretend this takes a long time
 	//For a good example of a task that needs to be async see modules/keystroke_dynamics
 	var sr = window.screen.height.toString() + window.screen.width.toString() + window.screen.availHeight.toString() + window.screen.availWidth.toString() + navigator.hardwareConcurrency.toString();
-	hijackingPreventionSend('fingerprint', sr, hijackingPreventionCK, hijackingPreventionSID);
+	hijackingPreventionSend('michardy:fingerprint', sr, hijackingPreventionCK, hijackingPreventionSID);
 }
 '''
 ```
@@ -59,7 +59,7 @@ The `hijackingPreventionSend` function takes four arguments:
 - The Client SID
 2. And register it making sure to pass `True` as the last argument to signify that our function is asynchronous:
 ``` Python
-rec.mods.add('fingerprint', fxn, False)
+rec.mods.add('michardy:fingerprint', fxn, False)
 ```
 The add method takes three arguments:
 - A string containing the name of the datatype
@@ -76,7 +76,7 @@ def hasher(data, headers, salt):
 	#Do stuff
 	return('Output as string or bytes')
 
-rec.rec.add_hasher('fingerprint', hasher)
+rec.rec.add_hasher('michardy:fingerprint', hasher)
 ```
 The first declares the function a Tornado coroutine and the second sets up a function that will be passed data, HTTP headers in a dictionary, and a salt.  
 
@@ -89,7 +89,7 @@ def translator(data):
 	#Do stuff
 	return('Output as string or bytes')
 
-rec.rec.add_translator('fingerprint', translator)
+rec.rec.add_translator('michardy:fingerprint', translator)
 ```
 > Note: When generating the output of the translator I would recommend appending the salt to hash like Bcrypt does (or better yet using Bcrypt).  If you do not do this your life will become unnecessarily hard when you write the comparer
 
@@ -102,6 +102,6 @@ def comparer(ses_hash, usr_hash):
 	return(score)
 
 
-rec.rec.add_comparer('fingerprint', comparer, 1)
+rec.rec.add_comparer('michardy:fingerprint', comparer, 1)
 ```
 The `add_comparer` method takes three arguments: the name of the datatype, the comparer function, and the maximum possible score.  
