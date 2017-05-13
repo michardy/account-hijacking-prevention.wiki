@@ -1,4 +1,31 @@
-# Server Side
+# Client Side Scripts:
+## To Collect Data on a Page:
+If any action on a page could require the user to be verified you must include the following script to collect data.  I would suggest putting it on the signup page and on any page behind the login page.  
+```HTML
+<script>
+var hijackingPreventionCK = "<Client API Key>";
+var sessionCookie = /<Regular Expression for Session ID Cookie>/g;
+var hijackingPreventionSID = sessionCookie.exec(document.cookie)[1];
+</script>
+<script src="http://54.202.247.3/static/js/send.js"></script>
+<script src="http://54.202.247.3/dynamic/collect.js"></script>
+```
+
+## To Confirm User Identity:
+Put this script on the page to add a new devices.  You will need a page to add new devices if you do not want users to get locked out because they are using a different computer.  
+```HTML
+<div id="<target id>"></div>
+<script>
+var hijackingPreventionCK = "<Client API Key>";
+var sessionCookie = /<Regular Expression for Session ID Cookie>/g;
+var hijackingPreventionSID = sessionCookie.exec(document.cookie)[1];
+hijackingPreventionUserVerify(hijackingPreventionSID, <target div>);
+</script>
+<script src="http://54.202.247.3/static/js/validate.js"></script>
+```
+
+
+# Server Side:
 
 ## Testing the Trustworthiness of a User:
 ### Request:
@@ -86,30 +113,3 @@ Your server API is invalid make sure you passed the server API key and not the c
 You probably are missing an argument or misnamed one.  Make sure you have the arguments uid, sid, email, and ak.  
 **404 Not Found:**
 If “Invalid Session” is in the body the session ID is invalid.  
-
-
-# Client Side Scripts:
-## To Collect Data on a Page:
-Put on signup page and behind login page
-```HTML
-<script>
-var hijackingPreventionCK = "<Client API Key>";
-var sessionCookie = /<Regular Expression for Session ID Cookie>/g;
-var hijackingPreventionSID = sessionCookie.exec(document.cookie)[1];
-</script>
-<script src="http://54.202.247.3/static/js/send.js"></script>
-<script src="http://54.202.247.3/dynamic/collect.js"></script>
-```
-
-## To Confirm User Identity:
-Put on the add a device page.  
-```HTML
-<div id="<target id>"></div>
-<script>
-var hijackingPreventionCK = "<Client API Key>";
-var sessionCookie = /<Regular Expression for Session ID Cookie>/g;
-var hijackingPreventionSID = sessionCookie.exec(document.cookie)[1];
-hijackingPreventionUserVerify(hijackingPreventionSID, <target div>);
-</script>
-<script src="http://54.202.247.3/static/js/validate.js"></script>
-```
