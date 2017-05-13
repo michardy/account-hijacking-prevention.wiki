@@ -121,3 +121,18 @@ http {
 #	include /etc/nginx/sites-enabled/*;
 }
 ```
+
+## Mongo DB
+To setup the database run the two commands provided bellow and follow the onscreen instructions.  
+``` bash
+source venv/bin/activate
+python setup.py
+```
+
+## Integration with Your Site: 
+In order for this system to help secure your site you will have to add my verification system to the software running your site.  This can be done by embedding the data collection scripts on your site and setting your server software up to make a set of API calls to verify the data.  The API documentation can be found [here](https://github.com/michardy/account-hijacking-prevention/wiki/API-Documentation).
+
+When adding the API calls please make sure of the following:
+1. Your site registration page has the data collection scripts embedded and when a user is registered `/api/reg_usr` is called.  
+2. Your server calls `/api/get_trust` before sensitive pages are loaded and the pages preceding them have the collection script embedded.  
+3. You have a device registration page that calls `/api/val_usr`.
